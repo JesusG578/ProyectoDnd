@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProyectoDnd — Manuales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Backdrop para menú lateral en móvil -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Menú lateral (solo Manuales por ahora) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-header">
+        <a href="#manuales" id="brand-link" class="brand" aria-label="Inicio ProyectoDnd">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+              <polyline points="12 2 12 12 21 7" />
+              <polyline points="12 12 3 7" />
+              <line x1="12" y1="12" x2="12" y2="22" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ProyectoDnd</span>
+            <span class="brand-sub">Compendio 2024</span>
+          </span>
+        </a>
+        <button
+          id="sidebar-close-btn"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Cerrar menú lateral"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <span class="nav-group-label">Biblioteca</span>
+        <ul class="nav-list">
+          <li>
+            <button
+              id="nav-manuales"
+              class="nav-item is-active"
+              type="button"
+              aria-current="page"
+            >
+              <span class="nav-item-left">
+                <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <span>Manuales</span>
+              </span>
+              <span id="nav-manuales-count" class="nav-badge">7</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="version-pill">v0.2</span>
+        <span class="footer-note">D&amp;D 2024 · SQLite</span>
+      </div>
+    </aside>
+
+    <!-- Espacio de trabajo principal -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="sidebar-open-btn"
+            class="icon-btn mobile-only"
+            type="button"
+            aria-label="Abrir menú lateral"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+
+          <nav class="breadcrumb" aria-label="Ruta actual">
+            <button id="breadcrumb-root" class="breadcrumb-btn" type="button">
+              Manuales
+            </button>
+            <span id="breadcrumb-sep" class="breadcrumb-sep" hidden>/</span>
+            <span id="breadcrumb-current" class="breadcrumb-current" hidden></span>
+          </nav>
+        </div>
+
+        <!-- Barra de ventanas abiertas dentro de Manuales -->
+        <div id="window-tabs" class="window-tabs" role="tablist" aria-label="Ventanas abiertas"></div>
+      </header>
+
+      <main class="main-canvas">
+        <!-- Vista inicial: Hub de Manuales -->
+        <section id="view-hub" class="view-hub" aria-labelledby="hub-title">
+          <div class="hub-header">
+            <div>
+              <p class="eyebrow">Compendio · D&amp;D 2024</p>
+              <h1 id="hub-title" class="page-title">Manuales</h1>
+              <p class="page-subtitle">
+                Selecciona una categoría para abrir su ventana de consulta dentro del espacio de trabajo.
+              </p>
+            </div>
+            <button id="btn-open-categories" class="btn-outline" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+              <span>Lista de categorías</span>
+            </button>
+          </div>
+
+          <div id="sections-grid" class="sections-grid" aria-label="Categorías de manuales"></div>
+        </section>
+
+        <!-- Vista de ventana interna activa -->
+        <section id="view-window" class="view-window" hidden aria-live="polite">
+          <article class="window-frame">
+            <header class="window-header">
+              <div class="window-identity">
+                <div id="window-icon" class="window-icon-box" aria-hidden="true"></div>
+                <div>
+                  <h1 id="window-title" class="window-title"></h1>
+                  <p id="window-description" class="window-description"></p>
+                </div>
+              </div>
+
+              <div class="window-actions">
+                <button id="btn-back-hub" class="btn-subtle" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                  <span>Manuales</span>
+                </button>
+                <button id="btn-close-window" class="icon-btn" type="button" title="Cerrar ventana" aria-label="Cerrar ventana">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <div class="window-toolbar">
+              <label class="search-field" for="window-search">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  id="window-search"
+                  class="search-input"
+                  type="search"
+                  placeholder="Buscar..."
+                  autocomplete="off"
+                />
+              </label>
+
+              <div class="toolbar-right">
+                <button
+                  id="btn-toggle-filters"
+                  class="btn-filter"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="filter-modal"
+                  hidden
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                  </svg>
+                  <span>Filtros</span>
+                  <span id="filter-count-badge" class="filter-count-badge" hidden>0</span>
+                </button>
+                <span id="window-count-pill" class="status-pill">0 registros</span>
+              </div>
+            </div>
+
+            <!-- Chips de filtros activos -->
+            <div id="active-filters-bar" class="active-filters-bar" hidden>
+              <div id="active-filters-chips" class="active-filters-chips"></div>
+              <button id="btn-active-clear" class="btn-text" type="button">Limpiar filtros</button>
+            </div>
+
+            <!-- Cuerpo principal: vista preliminar maestro-detalle -->
+            <div id="window-split" class="window-split" hidden>
+              <aside class="items-pane" aria-label="Listado de registros">
+                <div id="items-list" class="items-list" role="listbox"></div>
+                <div id="items-no-results" class="no-results" hidden>
+                  <p>No hay coincidencias con los filtros seleccionados.</p>
+                  <button id="btn-clear-filters" class="btn-subtle" type="button">
+                    Limpiar filtros
+                  </button>
+                </div>
+              </aside>
+
+              <section id="detail-pane" class="detail-pane" aria-label="Detalle del registro">
+                <div id="detail-content" class="detail-content"></div>
+              </section>
+            </div>
+
+            <!-- Estado vacío para secciones aún por poblar -->
+            <div id="window-empty-body" class="window-body">
+              <div class="empty-state">
+                <div id="empty-icon" class="empty-icon" aria-hidden="true"></div>
+                <h2 id="empty-title" class="empty-title"></h2>
+                <p id="empty-text" class="empty-text"></p>
+                <div id="empty-fields" class="field-pills" aria-label="Estructura prevista"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal grande: Filtros tipo check de la sección activa -->
+  <div id="filter-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="filter-modal-title">
+    <div class="modal-sheet modal-sheet-lg">
+      <header class="modal-header">
+        <div>
+          <p id="filter-modal-eyebrow" class="eyebrow">Filtros</p>
+          <h2 id="filter-modal-title" class="modal-title">Filtrar por categorías</h2>
+        </div>
+        <button id="btn-filter-modal-close" class="icon-btn" type="button" aria-label="Cerrar ventana de filtros">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-toolbar">
+        <label class="search-field" for="filter-modal-search">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="filter-modal-search"
+            class="search-input"
+            type="search"
+            placeholder="Buscar dentro de los filtros..."
+            autocomplete="off"
+          />
+        </label>
+        <span id="filter-modal-summary" class="status-pill">0 resultados</span>
+      </div>
+
+      <div id="filter-groups-grid" class="modal-body filter-groups-grid"></div>
+
+      <footer class="modal-footer">
+        <button id="btn-panel-clear" class="btn-subtle" type="button">Limpiar selección</button>
+        <button id="btn-panel-close" class="btn-primary" type="button">Ver resultados</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal: Lista maestra de categorías del compendio -->
+  <div id="categories-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="categories-modal-title">
+    <div class="modal-sheet">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">Taxonomía · D&amp;D 2024</p>
+          <h2 id="categories-modal-title" class="modal-title">Lista de categorías</h2>
+        </div>
+        <button id="btn-close-categories" class="icon-btn" type="button" aria-label="Cerrar lista de categorías">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-toolbar">
+        <label class="search-field" for="categories-search">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="categories-search"
+            class="search-input"
+            type="search"
+            placeholder="Buscar categoría, propiedad, maestría o escuela..."
+            autocomplete="off"
+          />
+        </label>
+        <span id="categories-total-pill" class="status-pill">0 categorías</span>
+      </div>
+
+      <div id="categories-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

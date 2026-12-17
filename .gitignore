@@ -12,6 +12,12 @@ env/
 .env
 .env.*
 
+# Packaging / Executables & local DB
+build/
+dist/
+*.spec
+data/*.db
+
 # IDE / OS
 .vscode/
 .idea/
